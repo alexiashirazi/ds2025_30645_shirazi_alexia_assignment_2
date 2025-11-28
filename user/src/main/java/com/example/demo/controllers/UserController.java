@@ -34,18 +34,18 @@ public class UserController {
         return ResponseEntity.ok(userService.findUsers());
     }
 
-    // 🔐 Numai ADMIN poate crea user
-    @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Void> create(@Valid @RequestBody UserDetailsDTO user) {
-        UUID id = userService.insert(user);
-        URI location = ServletUriComponentsBuilder
-                .fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(id)
-                .toUri();
-        return ResponseEntity.created(location).build();
-    }
+//    // 🔐 Numai ADMIN poate crea user
+//    @PostMapping
+//    @PreAuthorize("hasRole('ADMIN')")
+//    public ResponseEntity<Void> create(@Valid @RequestBody UserDetailsDTO user) {
+//        UUID id = userService.insert(user);
+//        URI location = ServletUriComponentsBuilder
+//                .fromCurrentRequest()
+//                .path("/{id}")
+//                .buildAndExpand(id)
+//                .toUri();
+//        return ResponseEntity.created(location).build();
+//    }
 
     // 🔐 Numai ADMIN
     @GetMapping("/{id}")

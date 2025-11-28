@@ -27,27 +27,27 @@ public class UserService {
         this.deviceUserMappingRepository = deviceUserMappingRepository;
     }
 
-    public void addUser(UserDetailsDTO userDetailsDTO) {
-        if (userRepository.findById(userDetailsDTO.getId()).isPresent()) {
-            LOGGER.error("User with id {} already exists in db", userDetailsDTO.getId());
-            throw new IllegalArgumentException("User with id " + userDetailsDTO.getId() + " already exists.");
-        }
-        User user = UserBuilder.toEntity(userDetailsDTO);
+    public void addUser(UserDetailsDTO dto) {
+        User user = userRepository.findById(dto.getId())
+                .orElseGet(User::new);
+
+        user.setId(dto.getId());
+        user.setUsername(dto.getUsername());
         userRepository.save(user);
-        LOGGER.debug("User with id {} was inserted in db", user.getId());
+        LOGGER.debug("User with id {} upserted (CREATED)", user.getId());
     }
 
-    public void updateUser(UserDetailsDTO userDetailsDTO) {
-        Optional<User> userOptional = userRepository.findById(userDetailsDTO.getId());
-        if (!userOptional.isPresent()) {
-            LOGGER.error("User with id {} was not found in db", userDetailsDTO.getId());
-            throw new ResourceNotFoundException(User.class.getSimpleName() + " with id: " + userDetailsDTO.getId());
-        }
-        User user = userOptional.get();
-        user.setUsername(userDetailsDTO.getUsername());
+    public void updateUser(UserDetailsDTO dto) {
+        User user = userRepository.findById(dto.getId())
+                .orElseGet(User::new);
+
+        user.setId(dto.getId());
+        user.setUsername(dto.getUsername());
+
         userRepository.save(user);
-        LOGGER.debug("User with id {} was updated in db", user.getId());
+        LOGGER.debug("User with id {} upserted (UPDATED)", user.getId());
     }
+
 
     public void deleteUser(UUID id) {
         if (userRepository.existsById(id)) {

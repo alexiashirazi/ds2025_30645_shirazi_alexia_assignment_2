@@ -29,19 +29,21 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final WebClient webClient;
     private final String adminToken;
+    private final SyncPublisher syncPublisher;
 
     public AuthService(AuthenticationManager authManager,
                        JwtUtils jwtUtils,
                        UserRepository userRepository,
                        PasswordEncoder passwordEncoder,
                        @Value("${USER_URL:http://localhost:8080}") String userServiceUrl,
-                       @Value("${ADMIN_TOKEN}") String adminToken){
+                       @Value("${ADMIN_TOKEN}") String adminToken, SyncPublisher syncPublisher) {
         this.authManager = authManager;
         this.jwtUtils = jwtUtils;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.webClient = WebClient.create(userServiceUrl);
         this.adminToken = adminToken;
+        this.syncPublisher = syncPublisher;
     }
 
 
@@ -76,8 +78,8 @@ public class AuthService {
         user.setRole(rol);
         userRepository.save(user);
         UserDTO userDTO= new UserDTO(user.getId(),username,age);
-        notifyUserServiceCreate(userDTO);
-
+//        notifyUserServiceCreate(userDTO);
+        syncPublisher.userCreated(userDTO);
     }
 
     public UserDTO updateUser(UUID id, String username) {
@@ -106,19 +108,19 @@ public class AuthService {
         userRepository.save(user);
     }
 
-    private void notifyUserServiceCreate(UserDTO user) {
-        try {
-            webClient.post()
-                    .uri("/users")
-                    .header("authorization", "Bearer " + adminToken)
-                    .bodyValue(user)
-                    .retrieve()
-                    .toBodilessEntity()
-                    .block();
-
-            LOGGER.info("Notified User Service about user registration: {}", user.getUsername());
-        } catch (Exception e) {
-            LOGGER.error("Error notifying User Service about user registration: {}", user.getUsername(), e);
-        }
-    }
+//    private void notifyUserServiceCreate(UserDTO user) {
+//        try {
+//            webClient.post()
+//                    .uri("/users")
+//                    .header("authorization", "Bearer " + adminToken)
+//                    .bodyValue(user)
+//                    .retrieve()
+//                    .toBodilessEntity()
+//                    .block();
+//
+//            LOGGER.info("Notified User Service about user registration: {}", user.getUsername());
+//        } catch (Exception e) {
+//            LOGGER.error("Error notifying User Service about user registration: {}", user.getUsername(), e);
+//        }
+//    }
 }

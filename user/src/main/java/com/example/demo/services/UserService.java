@@ -31,16 +31,19 @@ public class UserService {
     private final WebClient webClient;
     private final WebClient authClient;
     private final String adminToken;
+    private final SyncPublisher syncPublisher;
+
 
     @Autowired
     public UserService(UserRepository userRepository, @Value("${DEVICE_URL:http://localhost:8081}") String deviceUrl,
                        @Value("${AUTH_URL:http://localhost:8082}") String authUrl,
 
-                       @Value("${ADMIN_TOKEN}")  String adminToken) {
+                       @Value("${ADMIN_TOKEN}")  String adminToken, SyncPublisher syncPublisher) {
         this.userRepository = userRepository;
         this.webClient=WebClient.create(deviceUrl);
         this.adminToken = adminToken;
         this.authClient=WebClient.create(authUrl);
+        this.syncPublisher = syncPublisher;
     }
 
     public List<UserDTO> findUsers() {
@@ -69,13 +72,15 @@ public class UserService {
     }
 
 
-    public UUID insert(UserDetailsDTO userDTO) {
-        User user = UserBuilder.toEntity(userDTO);
-        user = userRepository.save(user);
-        LOGGER.debug("User with id {} was inserted in db", user.getId());
-        notifyExternalServiceCreate(user);
-        return user.getId();
-    }
+//    public UUID insert(UserDetailsDTO userDTO) {
+//        User user = UserBuilder.toEntity(userDTO);
+//        user = userRepository.save(user);
+//        LOGGER.debug("User with id {} was inserted in db", user.getId());
+////        notifyExternalServiceCreate(user);
+//        syncPublisher.userCreated(user);
+//
+//        return user.getId();
+//    }
 
     public UserDetailsDTO update(UUID id, UserDetailsDTO userDTO) {
         Optional<User> userOptional = userRepository.findById(id);
@@ -87,8 +92,9 @@ public class UserService {
         user.setUsername(userDTO.getUsername());
         user.setAge(userDTO.getAge());
         userRepository.save(user);
-        notifyExternalServiceUpdate(user);
-        notifyAuthServiceUpdate(user);
+//        notifyExternalServiceUpdate(user);
+       // notifyAuthServiceUpdate(user);
+        syncPublisher.userUpdated(user);
         return userDTO;
     }
 
@@ -112,8 +118,10 @@ public class UserService {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(User.class.getSimpleName() + " with id: " + id));
         userRepository.delete(user);
-        notifyExternalServiceDelete(user);
-        notifyAuthServiceDelete(user);
+//        notifyExternalServiceDelete(user);
+        syncPublisher.userDeleted(user.getId());
+
+       // notifyAuthServiceDelete(user);
     }
 
     private void notifyExternalServiceCreate(User user) {

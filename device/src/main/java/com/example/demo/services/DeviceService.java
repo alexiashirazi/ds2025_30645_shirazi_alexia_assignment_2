@@ -19,58 +19,62 @@ import org.springframework.stereotype.Service;
 import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
 public class DeviceService {
     private static final Logger LOGGER = LoggerFactory.getLogger(DeviceService.class);
+
     private final DeviceRepository deviceRepository;
     private final UserRepository userRepository;
     private final DeviceUserMappingRepository deviceUserMappingRepository;
+    private final SyncPublisher syncPublisher;
 
     @Autowired
-    public DeviceService(DeviceRepository deviceRepository, UserRepository userRepository, DeviceUserMappingRepository deviceUserMappingRepository) {
+    public DeviceService(DeviceRepository deviceRepository,
+                         UserRepository userRepository,
+                         DeviceUserMappingRepository deviceUserMappingRepository,
+                         SyncPublisher syncPublisher) {
         this.deviceRepository = deviceRepository;
         this.userRepository = userRepository;
         this.deviceUserMappingRepository = deviceUserMappingRepository;
+        this.syncPublisher = syncPublisher;
     }
 
     public List<DeviceDTO> findDevices() {
-        List<Device> userList = deviceRepository.findAll();
-        return userList.stream()
+        return deviceRepository.findAll().stream()
                 .map(DeviceBuilder::toDeviceDTO)
                 .collect(Collectors.toList());
     }
 
     public DeviceDetailsDTO findDeviceById(UUID id) {
-        Optional<Device> userOptional = deviceRepository.findById(id);
-        if (!userOptional.isPresent()) {
-            LOGGER.error("Device with id {} was not found in db", id);
-            throw new ResourceNotFoundException(Device.class.getSimpleName() + " with id: " + id);
-        }
-        return DeviceBuilder.toDeviceDetailsDTO(userOptional.get());
+        Device device = deviceRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(Device.class.getSimpleName() + " with id: " + id));
+        return DeviceBuilder.toDeviceDetailsDTO(device);
     }
 
     public UUID insert(DeviceDetailsDTO deviceDTO) {
         Device device = DeviceBuilder.toEntity(deviceDTO);
         device = deviceRepository.save(device);
-        LOGGER.debug("User with id {} was inserted in db", device.getId());
+
+        syncPublisher.deviceCreated(device);
+
+        LOGGER.debug("Device with id {} was inserted in db", device.getId());
         return device.getId();
     }
 
     public DeviceDetailsDTO update(UUID id, DeviceDetailsDTO deviceDTO) {
-        Optional<Device> deviceOptional = deviceRepository.findById(id);
-        if (!deviceOptional.isPresent()) {
-            LOGGER.error("User with id {} was not found in db", id);
-            throw new ResourceNotFoundException(Device.class.getSimpleName() + " with id: " + id);
-        }
-        Device device = deviceOptional.get();
+        Device device = deviceRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(Device.class.getSimpleName() + " with id: " + id));
+
         device.setName(deviceDTO.getName());
         device.setMax_value(deviceDTO.getMax_value());
         device.setDescription(deviceDTO.getDescription());
         deviceRepository.save(device);
+
+        syncPublisher.deviceUpdated(device);
+
         return deviceDTO;
     }
 
@@ -87,26 +91,40 @@ public class DeviceService {
         });
 
         deviceRepository.save(device);
+
+        // după patch, trimitem UPDATED cu atributele curente
+        syncPublisher.deviceUpdated(device);
+
         return DeviceBuilder.toDeviceDetailsDTO(device);
     }
 
     public void delete(UUID id) {
-        Device user = deviceRepository.findById(id)
+        Device device = deviceRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(Device.class.getSimpleName() + " with id: " + id));
-        deviceRepository.delete(user);
+
+        deviceRepository.delete(device);
+
+        syncPublisher.deviceDeleted(id);
+
+        LOGGER.debug("Device with id {} was deleted from db", id);
     }
 
     public void mapDeviceToUser(UUID deviceId, UUID userId) {
         Device device = deviceRepository.findById(deviceId)
                 .orElseThrow(() -> new ResourceNotFoundException("Device with id: " + deviceId + " not found"));
+
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User with id: " + userId + " not found"));
-        if( deviceUserMappingRepository.findByDeviceAndUser(device, user).isPresent()) {
-            LOGGER.error("Mapping between device {} and user {} already exists", deviceId, userId);
+
+        if (deviceUserMappingRepository.findByDeviceAndUser(device, user).isPresent()) {
             throw new IllegalArgumentException("Mapping between device " + deviceId + " and user " + userId + " already exists.");
         }
+
         DeviceUserMapping mapping = new DeviceUserMapping(device, user);
         deviceUserMappingRepository.save(mapping);
+
+        syncPublisher.deviceMappedToUser(deviceId, userId);
+
         LOGGER.debug("Mapped device {} to user {}", deviceId, userId);
     }
 
@@ -133,6 +151,7 @@ public class DeviceService {
     public void unmapDeviceFromUser(UUID deviceId, UUID userId) {
         Device device = deviceRepository.findById(deviceId)
                 .orElseThrow(() -> new ResourceNotFoundException("Device with id: " + deviceId + " not found"));
+
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User with id: " + userId + " not found"));
 
@@ -140,6 +159,9 @@ public class DeviceService {
                 .orElseThrow(() -> new ResourceNotFoundException("Mapping between device and user not found"));
 
         deviceUserMappingRepository.delete(mapping);
+
+        syncPublisher.deviceUnmappedFromUser(deviceId, userId);
+
         LOGGER.debug("Unmapped device {} from user {}", deviceId, userId);
     }
 }
