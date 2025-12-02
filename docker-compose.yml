@@ -270,7 +270,7 @@ services:
       - sync.exchange.name=sync-exchange
       - sync.queue.name=sync-queue-monitoring
 
-      - monitoring.queue.name=device-measurements-queue
+      - monitoring.queue.name=monitoring-measurements-queue
 
     labels:
       - "traefik.enable=true"

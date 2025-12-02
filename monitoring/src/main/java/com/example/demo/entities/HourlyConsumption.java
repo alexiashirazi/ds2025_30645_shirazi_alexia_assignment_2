@@ -1,30 +1,27 @@
 package com.example.demo.entities;
 
 import jakarta.persistence.*;
-
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
+@IdClass(HourlyConsumptionId.class)
 @Table(
-        name="hourly_consumption",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"device_id","hour_start"})
+        name = "hourly_consumption",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"device_id", "hour_start"})
 )
 public class HourlyConsumption {
 
     @Id
-    @Column(name="device_id")
+    @Column(name = "device_id", nullable = false)
     private UUID deviceId;
 
     @Id
-    @Column(name="hour_start")
+    @Column(name = "hour_start", nullable = false)
     private Instant hourStart;
 
-    @Column(name="value_kwh", nullable=false)
+    @Column(name = "value_kwh", nullable = false)
     private double valueKwh;
-
-
-
 
     public UUID getDeviceId() {
         return deviceId;

@@ -36,9 +36,14 @@ export default function DashboardPage() {
         )}
 
         {role === "USER" && (
-          <Link to="/my-devices" className="dashboard-button">
-            View My Devices
-          </Link>
+          <>
+            <Link to="/my-devices" className="dashboard-button">
+              View My Devices
+            </Link>
+            <Link to="/daily-consumption" className="dashboard-button">
+              Daily Energy Consumption
+            </Link>
+          </>
         )}
 
         <button className="logout-button" onClick={logout}>

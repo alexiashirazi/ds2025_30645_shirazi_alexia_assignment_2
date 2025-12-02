@@ -10,6 +10,7 @@ import ManageDevicePage from "./pages/ManageDevicesPage";
 import ManageLinks from "./pages/ManageLinks";
 import MyDevices from "./pages/MyDevices";
 import Links from "./pages/Links";
+import DailyConsumptionPage from "./pages/DailyConsumptionPage";
 
 export default function App() {
   return (
@@ -32,6 +33,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <MyDevices />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/daily-consumption"
+          element={
+            <ProtectedRoute>
+              <DailyConsumptionPage />
             </ProtectedRoute>
           }
         />
