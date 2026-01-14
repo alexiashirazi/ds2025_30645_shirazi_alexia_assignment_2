@@ -1,3 +1,4 @@
+
 # ⚙️ Microservices Energy Monitoring Platform
 
 A distributed microservices platform for managing users, devices, and energy consumption monitoring, using Spring Boot, RabbitMQ, and PostgreSQL.
@@ -542,4 +543,3 @@ monitoring/
 ├── .gitattributes
 └── pom.xml
 ```
-
