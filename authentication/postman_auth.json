@@ -1,0 +1,89 @@
+{
+  "info": {
+    "_postman_id": "f5efc2dd-91c7-4f33-8a29-cbb05f522134",
+    "name": "Auth Service Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register USER",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"user18\",\n  \"password\": \"1\",\n  \"age\": 22,\n  \"role\": \"USER\"\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/auth/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "path": ["auth", "register"]
+        }
+      }
+    },
+    {
+      "name": "Register ADMIN",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin1\",\n  \"password\": \"admin\",\n  \"age\": 30,\n  \"role\": \"ADMIN\"\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/auth/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "path": ["auth", "register"]
+        }
+      }
+    },
+    {
+      "name": "Login USER",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"user18\",\n  \"password\": \"1\"\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "path": ["auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Login ADMIN",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin1\",\n  \"password\": \"admin\"\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "path": ["auth", "login"]
+        }
+      }
+    }
+  ]
+}

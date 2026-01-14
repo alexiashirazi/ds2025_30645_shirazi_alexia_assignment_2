@@ -1,0 +1,278 @@
+.manage-users-container {
+  min-height: 100vh;
+  padding: 3.5rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #0b1220 40%,
+    #0b1220 40%,
+    #071128 100%
+  );
+  color: #e6eef8;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+}
+
+.manage-users-card {
+  width: 100%;
+  max-width: 1100px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.02)
+  );
+  border-radius: 14px;
+  padding: 1.25rem 1.25rem 2rem 1.25rem;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+.manage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.manage-users-title {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #e6eef8;
+  font-weight: 600;
+}
+
+.add-user-btn {
+  background: linear-gradient(90deg, #2563eb, #4f46e5);
+  color: white;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s;
+}
+
+.add-user-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.98;
+}
+
+.users-table-wrapper {
+  overflow-x: auto;
+}
+
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.user-card {
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+  border-radius: 12px;
+  padding: 0.9rem;
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 92px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.12);
+}
+
+/* entrance animation with small stagger using --i custom property set inline */
+.user-card {
+  opacity: 0;
+  transform: translateY(8px) scale(0.996);
+  animation: cardEnter 360ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.06s);
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.user-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.user-name {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 1.02rem;
+}
+
+.user-meta {
+  color: #475569;
+  font-size: 0.87rem;
+}
+
+.user-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+.user-id {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.user-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.add-user-btn svg,
+.delete-btn svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+  color: white;
+}
+
+.add-user-btn span,
+.delete-btn span {
+  vertical-align: middle;
+}
+
+.delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.delete-btn {
+  background: #ef4444;
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.55);
+  z-index: 60;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 520px;
+  background: white;
+  color: #0f172a;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 18px 50px rgba(2, 6, 23, 0.5);
+
+  max-height: 85vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.modal-form input,
+.modal-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #e6eef8;
+  background: #ffffff;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.modal-form input:focus,
+.modal-form select:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 6px 18px rgba(96, 165, 250, 0.12);
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  margin-top: 0.25rem;
+}
+
+.confirm-btn {
+  background: linear-gradient(90deg, #2563eb, #4f46e5);
+  color: white;
+  border: none;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.no-users-row {
+  padding: 2rem 1rem;
+  color: #94a3b8;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 760px) {
+  .manage-users-card {
+    padding: 1rem;
+  }
+  .manage-users-title {
+    font-size: 1.15rem;
+  }
+  .users-table th,
+  .users-table td {
+    padding: 0.65rem 0.7rem;
+    font-size: 0.92rem;
+  }
+  .add-user-btn {
+    padding: 0.45rem 0.65rem;
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "info": {
+    "_postman_id": "86844d3f-2d3f-4d77-8d54-4d3a95b09af4",
+    "name": "User Service Collection (with token)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlkIjoiYzUzM2Q2OWEtOGZiYS00NDFiLTkxNjItNjIxZDU2OGE5YjRhIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzYyMjg3NzAyLCJleHAiOjE3NjIzNzQxMDJ9.clgGsz5Zpcb8Tg_pxZRZT0oBkRQ3ayv29WeF3EHq3O8",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Get All Users (ADMIN only)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost/users"
+      }
+    },
+
+    {
+      "name": "Get User by ID (ADMIN only)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost/users/{{userId}}"
+      }
+    },
+    {
+      "name": "Update User (ADMIN only)",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost/users/{{userId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"updatedUser\",\n  \"password\": \"newPass\",\n  \"age\": 25,\n  \"role\": \"ADMIN\"\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+
+    {
+      "name": "Delete User (ADMIN only)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost/users/{{userId}}"
+      }
+    },
+    {
+      "name": "Get Current Logged User (USER/ADMIN)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost/users/me"
+      }
+    }
+  ]
+}

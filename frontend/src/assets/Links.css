@@ -1,0 +1,100 @@
+.manage-devices-container {
+  width: 80%;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #08142b; /* deep navy card */
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
+
+.manage-devices-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #ffffff;
+}
+
+/* Table */
+.devices-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0d1a36;
+}
+
+.devices-table th {
+  background: #0077ff;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 14px;
+  text-align: left;
+  font-size: 16px;
+}
+
+.devices-table td {
+  padding: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e6e9ef;
+  font-size: 15px;
+}
+
+/* Hover effect */
+.devices-table tr:hover td {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Toggle View/Hide Button */
+.toggle-btn,
+.unmap-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.toggle-btn {
+  background: #0077ff;
+  color: #fff;
+}
+.toggle-btn:hover {
+  background: #0057d4;
+}
+
+/* Unlink button */
+.unmap-btn {
+  background: #ff4747;
+  color: #fff;
+}
+.unmap-btn:hover {
+  background: #d80d0d;
+}
+
+/* Expanded User Row */
+.user-row td {
+  background: #101f42;
+}
+
+.users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.user-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0d1730;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 15px;
+}
