@@ -49,7 +49,7 @@ deploy_to_azure:
   script:
     - ssh "$AZURE_USER@$AZURE_HOST" "
       docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD &&
-      cd ~/ds2025_30645_shirazi_alexia_assignment_2 &&
+      cd ~/app &&
       docker compose pull &&
       docker compose up -d
       "
