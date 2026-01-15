@@ -51,6 +51,7 @@ deploy_to_azure:
       docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD &&
       cd ~/ds2025_30645_shirazi_alexia_assignment_2 &&
       docker compose pull &&
+      docker compose build &&
       docker compose up -d --force-recreate
       "
   only:
