@@ -1,0 +1,56 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  DOCKER_TLS_CERTDIR: ""
+
+# =========================
+# BUILD & PUSH IMAGES
+# =========================
+build_images:
+  stage: build
+  image: docker:26
+  services:
+    - docker:26-dind
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE/spring-user:latest ./user
+    - docker push $CI_REGISTRY_IMAGE/spring-user:latest
+
+    - docker build -t $CI_REGISTRY_IMAGE/spring-device:latest ./device
+    - docker push $CI_REGISTRY_IMAGE/spring-device:latest
+
+    - docker build -t $CI_REGISTRY_IMAGE/spring-auth:latest ./authentication
+    - docker push $CI_REGISTRY_IMAGE/spring-auth:latest
+
+    - docker build -t $CI_REGISTRY_IMAGE/spring-monitoring:latest ./monitoring
+    - docker push $CI_REGISTRY_IMAGE/spring-monitoring:latest
+
+    - docker build -t $CI_REGISTRY_IMAGE/frontend:latest ./frontend
+    - docker push $CI_REGISTRY_IMAGE/frontend:latest
+  only:
+    - main
+
+# =========================
+# DEPLOY ON AZURE
+# =========================
+deploy_to_azure:
+  stage: deploy
+  image: alpine:3.20
+  before_script:
+    - apk add --no-cache openssh-client
+    - mkdir -p ~/.ssh
+    - cp "$AZURE_SSH_KEY" ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -H "$AZURE_HOST" >> ~/.ssh/known_hosts
+  script:
+    - ssh "$AZURE_USER@$AZURE_HOST" "
+      docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD &&
+      cd ~/ds2025_30645_shirazi_alexia_assignment_2 &&
+      docker compose pull &&
+      docker compose up -d
+      "
+  only:
+    - main
